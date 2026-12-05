@@ -97,7 +97,7 @@ candidate mapping below shows which facility could carry each; none is chosen.
 
 The wire protocol, its vectors and the evidence formats do not change for this
 board; any new crypto tier value extends past `TFW_CRYPTO_TPM2` without
-renumbering (ADR #15 open question 4).
+renumbering (ADR #15 question 5, closed by owner question 323).
 
 ## 3. Against ADR #14 and ADR #15
 
@@ -115,7 +115,7 @@ Both are PROPOSED; this ADR neither accepts nor amends them.
   question 2 (licence check of Nordic's non-secure interface against
   AGPL-3.0-or-later). (a), our own secure world, is #15's reserve for an M33
   part TF-M has no port for, which upstream TF-M is for this part. The KMU plus
-  CRACEN claim (a key hidden from secure code) bears on #15 open question 4.
+  CRACEN claim (a key hidden from secure code) bears on #15 question 5.
 
 ## 4. Onboarding on the bench host
 
@@ -151,7 +151,9 @@ None is decided here.
    BL2 as #15 (b1) has it? This decides who measures first, which [DICE-HW]
    requires to be unconditional.
 4. **DeviceID key.** KMU-held and not CDI-derived (the element-tier precedent),
-   or CDI-derived? And a crypto tier value for it (ADR #15 open question 4).
+   or CDI-derived? And a crypto tier value for it (ADR #15 question 5, closed
+   by owner question 323: a KMU key used through CRACEN is a hardware key store,
+   `TFW_CRYPTO_SECURE_ELEMENT` (2)).
 5. **Secure world.** Nordic's TF-M or none (ADR #15 open question 2, with its
    licence check).
 6. **Transport.** The board has no Ethernet. Serial over the J-Link OB, a radio,

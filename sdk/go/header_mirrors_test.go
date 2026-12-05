@@ -82,6 +82,8 @@ func TestCryptoTiersMatchTypesH(t *testing.T) {
 		{mirrorTypesH, "TFW_CRYPTO_SOFTWARE", "CryptoSoftware", uint64(CryptoSoftware)},
 		{mirrorTypesH, "TFW_CRYPTO_SECURE_ELEMENT", "CryptoSecureElement", uint64(CryptoSecureElement)},
 		{mirrorTypesH, "TFW_CRYPTO_TPM2", "CryptoTPM2", uint64(CryptoTPM2)},
+		{mirrorTypesH, "TFW_CRYPTO_TRUSTZONE", "CryptoTrustZone", uint64(CryptoTrustZone)},
+		{mirrorTypesH, "TFW_CRYPTO_SOC_ENCLAVE", "CryptoSoCEnclave", uint64(CryptoSoCEnclave)},
 	}
 	for _, c := range tiers {
 		want, ok := headerEnumValue(typesH, c.macro)

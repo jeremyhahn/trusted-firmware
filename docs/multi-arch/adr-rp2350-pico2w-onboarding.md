@@ -120,8 +120,8 @@ secure boot stays off (see "Onboarding on the bench host").
 - **ADR #15**. The RP2350 is named among the M33 targets with an
   upstream TF-M port. Under its recommendation (b1) our attestation code would be
   an Application RoT partition on TF-M Profile Medium, with MCUboot as BL2. The
-  RP2350 bears on its open question 4 (an OTP-plus-TrustZone key is neither the
-  element tier nor an SoC enclave) and question 5 (a per-boot alias key from a
+  RP2350 bears on its question 5 (an OTP-plus-TrustZone key is neither the
+  element tier nor an SoC enclave) and question 6 (a per-boot alias key from a
   CDI). This ADR adopts neither ADR; it follows whatever the owner rules there.
 
 ## Onboarding on the bench host
@@ -153,7 +153,8 @@ None of these is decided here.
 3. **UDS.** Which OTP page holds the UDS, who provisions it (the bench through
    `tfwprov`, or on-device from the TRNG), and when the lock is applied.
 4. **Crypto tier.** Which `CAPS` crypto tier value an OTP-plus-TrustZone key
-   reports (ADR #15 open question 4).
+   reports (ADR #15 question 5, closed by owner question 323:
+   `TFW_CRYPTO_TRUSTZONE` (4)).
 5. **Transport.** The board has no Ethernet. Does it enrol over Wi-Fi (CYW43439),
    USB, a UART, or an added W5x00 module (#55)?
 6. **Cores.** Arm Cortex-M33 only, or the Hazard3 RISC-V cores too (outside ADR

@@ -52,8 +52,11 @@ const (
 	EventCounterWrap = 0x03
 )
 
-// CryptoTier says how strong the device's root of trust is. The host learns
-// this from CAPS before trusting anything the device says.
+// CryptoTier says which category of root of trust holds the device's key.
+// The host learns this from CAPS before trusting anything the device says.
+// The values name categories, not a ranking: a higher number is not a
+// stronger claim. They extend and never renumber (ADR #15 question 5, owner
+// question 323).
 type CryptoTier uint8
 
 // The crypto tiers, numbered as TFW_CRYPTO_* in include/tfw/types.h.
@@ -62,6 +65,8 @@ const (
 	CryptoSoftware      CryptoTier = 1
 	CryptoSecureElement CryptoTier = 2
 	CryptoTPM2          CryptoTier = 3
+	CryptoTrustZone     CryptoTier = 4
+	CryptoSoCEnclave    CryptoTier = 5
 )
 
 // String names the tier, or says it is unrecognised with its number.
@@ -75,6 +80,10 @@ func (c CryptoTier) String() string {
 		return "secure-element"
 	case CryptoTPM2:
 		return "tpm2-discrete"
+	case CryptoTrustZone:
+		return "trustzone"
+	case CryptoSoCEnclave:
+		return "soc-enclave"
 	}
 	return fmt.Sprintf("unrecognised tier %d", uint8(c))
 }

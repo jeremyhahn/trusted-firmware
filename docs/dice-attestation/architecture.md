@@ -62,6 +62,8 @@ a root of trust it does not have. See `include/tfw/crypto.h`.
 `tfw_crypto_tier_t` also reserves `TFW_CRYPTO_TPM2` (3) for a discrete TPM; no
 `src/crypto/tpm2/` implementation exists in this tree today. That value is a
 reserved wire slot, not a shipped tier — do not document behavior for it.
+`TFW_CRYPTO_TRUSTZONE` (4) and `TFW_CRYPTO_SOC_ENCLAVE` (5) are assigned too
+(owner question 323) and, like 3, have no provider in this tree yet.
 
 Conformance is precise about what is **not** met: no classic AVR has an MPU,
 so "first mutable code has exclusive access to the CDI" (DICE HW Requirements

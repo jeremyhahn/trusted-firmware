@@ -108,6 +108,7 @@ func TestUnknownStatusReadsAsUnrecognised(t *testing.T) {
 
 func TestUnknownEnumsReadAsUnrecognised(t *testing.T) {
 	require.Equal(t, "unrecognised tier 200", CryptoTier(200).String())
+	require.Equal(t, "unrecognised tier 6", CryptoTier(6).String())
 	for _, tc := range []struct {
 		got, want string
 	}{
@@ -115,6 +116,8 @@ func TestUnknownEnumsReadAsUnrecognised(t *testing.T) {
 		{CryptoSoftware.String(), "software"},
 		{CryptoSecureElement.String(), "secure-element"},
 		{CryptoTPM2.String(), "tpm2-discrete"},
+		{CryptoTrustZone.String(), "trustzone"},
+		{CryptoSoCEnclave.String(), "soc-enclave"},
 	} {
 		require.Equal(t, tc.want, tc.got)
 	}

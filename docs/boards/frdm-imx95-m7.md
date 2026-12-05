@@ -77,7 +77,7 @@ changes.
 | Isolation of the M7 | its MPU, and the TRDC as the System Manager configuration sets it | the design, sections 1 and 6 |
 | Hardware root | the EdgeLock Enclave; NXP's firmware | the design, section 4; ruling 771 |
 | Secure boot | AHAB: the ROM and the ELE authenticate the container that holds the M7 image | the design, section 2.2 |
-| Key tier | the enclave, `TFW_CRYPTO_SOC_ENCLAVE` (5), proposed; its message layer, session, key store, key management, P-256 key, signature and verify are host-tested on a register model, and not called until questions 3 and 4 are answered | the design, sections 4 and 9.7 to 9.13 |
+| Key tier | the enclave, `TFW_CRYPTO_SOC_ENCLAVE` (5), decided (owner question 323); its message layer, session, key store, key management, P-256 key, signature and verify are host-tested on a register model, and not called until questions 3 and 4 are answered | the design, sections 4 and 9.7 to 9.13 |
 | Whether the M7 has a route to the enclave | open | the design, question 3 |
 
 ## Feature matrix

@@ -47,16 +47,24 @@ typedef enum {
     TFW_RESET_PANIC    = 6
 } tfw_reset_cause_t;
 
-/* How strong the device's root of trust is. Reported in CAPS so the platform
- * knows what it is talking to BEFORE it trusts anything it says. Mirrors the
- * vocabulary go-xkms uses for the same question. */
+/* Which category of root of trust the device's key sits in. Reported in CAPS
+ * so the platform knows what it is talking to BEFORE it trusts anything it
+ * says. Mirrors the vocabulary go-xkms uses for the same question. The values
+ * name categories, not a ranking: a higher number is not a stronger claim.
+ * They extend, they never renumber (ADR #15 question 5, owner question 323). */
 typedef enum {
     TFW_CRYPTO_NONE           = 0, /* no provider: unattested */
     TFW_CRYPTO_SOFTWARE       = 1, /* keys in flash behind lock bits; notSecure */
     TFW_CRYPTO_SECURE_ELEMENT = 2, /* a secure element or a hardware key store
                                     * (ATECC608A, OPTIGA, ESP32 eFuse HMAC):
                                     * non-exportable key */
-    TFW_CRYPTO_TPM2           = 3  /* discrete TPM: manufacturer EK chain */
+    TFW_CRYPTO_TPM2           = 3, /* discrete TPM: manufacturer EK chain */
+    TFW_CRYPTO_TRUSTZONE      = 4, /* a key isolated by the core's TrustZone-M
+                                    * secure state (RP2350, STM32H5 under
+                                    * TF-M) */
+    TFW_CRYPTO_SOC_ENCLAVE    = 5  /* a key held in an SoC security enclave the
+                                    * application core cannot read (i.MX 95
+                                    * EdgeLock) */
 } tfw_crypto_tier_t;
 
 #endif /* TFW_TYPES_H */

@@ -7,7 +7,7 @@
 > the Security Extension (TrustZone-M) is the Armv8-M Architecture Reference
 > Manual's (DDI 0553), and the CI machine's board is AN505's (DAI 0505), both
 > listed in [`../reference/README.md`](../reference/README.md#cortex-m-sources) ·
-> Last verified: 2026-11-16
+> Last verified: 2026-11-30
 >
 > Nothing here is implemented. The owner accepted the trust model per core on
 > 2026-11-14; the open questions it does not answer stay open.
@@ -461,9 +461,10 @@ the secure image is rejected below.
   the alias certificate (open question 6). **What go-xkms must accept:** the
   existing evidence frame, alias certificate and PKCS#10 from board ids
   `0x40`–`0x7F`, and, if the owner picks the derived alias key, a two-certificate
-  DICE chain whose alias subject key differs from the DeviceID key. If the
-  owner adds a new crypto tier value (open question 5), go-xkms must also accept
-  it.
+  DICE chain whose alias subject key differs from the DeviceID key. The owner
+  added crypto tier values 4 (TrustZone) and 5 (SoC enclave) (question 5,
+  closed), so go-xkms must now accept 4 and 5; until it does, xkms/avr/trust.go
+  reads an unlisted tier as unattested.
 - **Licence.** All the code is ours, under AGPL-3.0-or-later and commercial. A
   crypto library we link instead of writing (L2) brings its own licence. The
   candidates are TF-PSA-Crypto (Apache-2.0 OR GPL-2.0-or-later) and the
@@ -644,7 +645,7 @@ commands. Until then the M7 image runs the `none` and `soft` crypto tiers.
 - **Evidence.** The same three structures as (a). **What go-xkms must accept:**
   the same as (a). On top of that, the evidence must let a verifier tell MPU
   isolation from TrustZone isolation: a Cortex-M board id alone must not imply a
-  secure world. How the evidence says so is ours (open question 5), and the
+  secure world. How the evidence says so is ours (question 5: tier 4), and the
   policy that acts on it is go-quicbaas's. Whether go-xkms also has to accept
   the enclave's own attestation, as an endorsement of the DeviceID key, is open
   question 12.
@@ -746,7 +747,8 @@ None in this ADR. The attestation commands (`ATTEST` 0x60, `ATTEST_CERT` 0x63,
 every option. Three changes may follow from the owner's answers, and each
 extends without renumbering:
 - a crypto tier value for a key isolated by TrustZone or held in an SoC enclave
-  (question 5);
+  (question 5); **taken** (owner question 323): `TFW_CRYPTO_TRUSTZONE` (4) and
+  `TFW_CRYPTO_SOC_ENCLAVE` (5);
 - a second certificate in the alias chain (question 6);
 - a command that returns the PSA token, if the owner wants it offered
   (question 4); **not taken** (ruling 935): question 4 is closed and no PSA
@@ -777,8 +779,9 @@ extends without renumbering:
 
 ## Open questions for the owner
 
-Owner ruling 632 item 208 a (2026-11-14) closes question 1. It does not answer
-questions 2 to 13, which stay open:
+Owner ruling 632 item 208 a (2026-11-14) closes question 1, and owner question
+323 (2026-11-30) closes question 5. The others among questions 2 to 13 stay
+open unless closed below:
 
 - 2, vendor secure worlds: closed by ruling 935, none on the STM32H5 and
   nRF54L15 (not ST's Secure Manager, not Nordic's TF-M build); ruling 935's
@@ -786,7 +789,9 @@ questions 2 to 13, which stay open:
   with our DICE partition, (b1).
 - 3, the PSA interfaces: open; the ruling does not name them.
 - 4, the PSA token: closed by ruling 935, not offered, no PSA verifier.
-- 5, crypto tier values: open.
+- 5, crypto tier values: closed by owner question 323 (2026-11-30):
+  TFW_CRYPTO_TRUSTZONE = 4, TFW_CRYPTO_SOC_ENCLAVE = 5, the SE052F stays
+  TFW_CRYPTO_SECURE_ELEMENT (2); the values are categories, not a ranking.
 - 6, the alias key: open.
 - 7, where the CoRIM check runs: open.
 - 8, TF-M release policy: open.
@@ -822,7 +827,13 @@ questions 2 to 13, which stay open:
    - go-quicbaas: IAK endorsements and PSA reference values in its store.
 
    Who provisions the IAK: the silicon vendor, or our bench through `tfwprov`?
-5. **Crypto tier values.** Add `CAPS` tier values for "TrustZone-isolated key"
+5. **Closed 2026-11-30 (owner question 323): 4 and 5 as above; categories, not
+   a ranking.** `TFW_CRYPTO_TRUSTZONE` (4) is a key isolated by the core's
+   TrustZone-M secure state (RP2350, STM32H5 under TF-M); `TFW_CRYPTO_SOC_ENCLAVE`
+   (5) is a key held in an SoC security enclave (i.MX 95 EdgeLock); the SE052F
+   stays `TFW_CRYPTO_SECURE_ELEMENT` (2). A verifier must not read a higher tier
+   number as a stronger root of trust.
+   **Crypto tier values.** Add `CAPS` tier values for "TrustZone-isolated key"
    and "SoC enclave key", extending past `TFW_CRYPTO_TPM2` (3), so a verifier can
    tell them from AVR's software and element tiers and from MPU-only isolation?
 6. **The alias key on Cortex-M.** Derive a per-boot alias key from the CDI (a

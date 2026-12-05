@@ -178,6 +178,15 @@ mass-erased.
 As ADR #15 states it ("Platforms upstream at v2.3.1"): the STM32H573I-DK is an
 upstream TF-M platform at **v2.3.1**; the NUCLEO-H563ZI is not.
 
+- **TF-M v2.3.1, built only (#608).** `make tfm-image TFM_BOARD=stm32h573i-dk`
+  (`mk/arch/tfm-targets.mk`, `scripts/tfm-build.sh`) builds BL2, the secure
+  image (Profile Medium, Initial Attestation off, our DICE partition and
+  tf-m-extras' Measured Boot on) and tf-m-extras' example non-secure image
+  from TF-M's own `stm/stm32h573i_dk` port, out of tree in `TFM_WORK`. The
+  images are built and never flashed. Running them needs TZEN=1 and the
+  secure watermark: option bytes the owner sets. Nothing in this tree writes
+  an option byte.
+
 ## Bench run
 
 Run on 2026-11-17 (#535) at commit c97a2728 (main f2a88d8c with the pyOCD
@@ -392,6 +401,9 @@ CA 583 forbids: option bytes or provisioning).
   ([`../multi-arch/adr-mcu-dice-attestation.md`](../multi-arch/adr-mcu-dice-attestation.md)).
 - **ADR #15 open question 1**: the upstream TF-M platform is this board, not
   the NUCLEO-H563ZI.
+- **ADR #15 open question 5** (crypto tier values): closed (owner question
+  323); the key in our TF-M partition reports `TFW_CRYPTO_TRUSTZONE` (4) when
+  that provider lands; the default image reports the soft tier today.
 - **The `stm32h5` row's "enrolling over Ethernet"**: this board has Ethernet on
   board, so no W5x00 module is needed for it. With no hardware TCP/IP stack,
   an IP stack runs on the MCU; which one is the Ethernet ADR's open question 1
@@ -530,3 +542,5 @@ same HSI; the absolute 64 MHz is not measured). Not settled by the bench run:
   solder-bridge table has not been read.
 - The pitch measured with a scope or counter, not the board's own SysTick:
   not done.
+- The TF-M images ("Upstream TF-M"): built, never flashed; the hardware run
+  on this kit is pending (#608).

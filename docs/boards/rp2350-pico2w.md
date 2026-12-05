@@ -79,8 +79,8 @@ functions, Go `Test` functions or Python methods in the files named.
    and `mk/arch/cortex-m/rp2350.ld` and the signing step in the board's
    `profile.mk`, proven by a new case in `test/unit/test_rp2350_soc.c` and a
    bench boot with the key fingerprint burnt.
-7. **The crypto tier** (owner decision, ADR open question 4 and ADR #15 open
-   question 4): the `CAPS` tier an OTP-plus-TrustZone key reports, set in
+7. **The crypto tier** (owner decision, ADR open question 4 and ADR #15
+   question 5): the `CAPS` tier an OTP-plus-TrustZone key reports, set in
    `boards/rp2350-pico2w/board_profile.h`, proven by a case in
    `test/unit/test_board_rp2350-pico2w.c`; waits on slice 5.
 
@@ -121,10 +121,11 @@ upstream TF-M platform at **v2.3.1**.
 
 ## What this page bears on
 
-- **ADR #15 open question 4** (crypto tier values): the key store here is OTP
-  plus TrustZone, with no hardware ECC, which is neither AVR's element tier nor
-  an SoC enclave.
-- **ADR #15 open question 5** (the alias key): with software P-256 the M33 can
+- **ADR #15 question 5** (crypto tier values): closed (owner question 323); the
+  key store here is OTP plus TrustZone, with no hardware ECC, which is neither
+  AVR's element tier nor an SoC enclave, so this board reports
+  `TFW_CRYPTO_TRUSTZONE` (4) when that provider lands.
+- **ADR #15 open question 6** (the alias key): with software P-256 the M33 can
   derive a per-boot alias key from a CDI, which the ADR's context assumes.
 - **The `rp2350` row's enrolment**: there is no Ethernet on this board, so a
   port enrols over Wi-Fi, USB or a UART, or adds a W5x00 module; which is not

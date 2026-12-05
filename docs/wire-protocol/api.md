@@ -66,7 +66,7 @@ off  size  field
  6    1    pin count
  7    1    sched slots
  8    1    max payload
- 9    1    crypto tier      0 none, 1 software, 2 secure-element, 3 tpm2-discrete
+ 9    1    crypto tier      0 none, 1 software, 2 secure-element, 3 tpm2-discrete, 4 trustzone, 5 soc-enclave
 10    4    feature bitmap, little-endian uint32 (below)
 14    2    algorithm bitmap, little-endian uint16 (below) -- APPENDED; absent from older firmware
 ```

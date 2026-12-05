@@ -93,6 +93,7 @@ class CodeReviewWorkflowTests(unittest.TestCase):
         # code-review v5.16.0 suite (handbook #219, carried in #1415): a
         # login's latest review stands; ruling 1084 (2).
         self.run_suite("code-review-v5160-tests.py")
+        self.run_suite("code-review-v5161-tests.py")
 
     def config_only(self, files):
         """CONFIG_ONLY_PR over a live same-repository PR labelled ci by an approver."""
